@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="uz" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandbox_LC - Individual Oflayn Darslar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-primary-darkest">
+
+    <!-- Preloader -->
+    <div id="page-loader" class="fixed inset-0 bg-white z-[9999] flex flex-col items-center justify-center">
+        <video class="w-48 h-48" autoplay loop muted playsinline>
+            <source src="assets/videos/loading.mp4" type="video/mp4">
+            Sizning brauzeringiz videoni qo'llab-quvvatlamaydi.
+        </video>
+        <div id="loading-text" class="text-2xl font-bold text-primary mt-4">Yuklanmoqda...</div>
+        <p id="loading-tip" class="text-gray-600 mt-2 text-center px-4"></p>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-primary-lightest/80 backdrop-blur-md shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center max-w-7xl">
+            <a href="#" class="text-2xl font-extrabold text-primary-darkest">
+                <span class="text-primary">Sand</span>box_LC
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#features" class="nav-link">Afzalliklar</a>
+                <a href="#packages" class="nav-link">Kurslar</a>
+                <a href="#tutor-profile" class="nav-link">O'qituvchi</a>
+                <a href="#case-studies" class="nav-link">Keyslar</a>
+                <a href="#special-offers" class="nav-link">Takliflar</a>
+                <a href="#faq" class="nav-link">K.B.S.</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="start-booking-btn-header" class="cta-button font-bold py-3 px-6 rounded-xl">Bog'lanish</button>
+                <button id="mobile-menu-btn" class="md:hidden text-primary-darkest">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-primary-lightest/90 backdrop-blur-md">
+            <a href="#features" class="block py-2 px-6 text-primary-darker hover:bg-primary-lighter">Afzalliklar</a>
+            <a href="#packages" class="block py-2 px-6 text-primary-darker hover:bg-primary-lighter">Kurslar</a>
+            <a href="#tutor-profile" class="block py-2 px-6 text-primary-darker hover:bg-primary-lighter">O'qituvchi</a>
+            <a href="#case-studies" class="block py-2 px-6 text-primary-darker hover:bg-primary-lighter">Keyslar</a>
+            <a href="#special-offers" class="block py-2 px-6 text-primary-darker hover:bg-primary-lighter">Takliflar</a>
+            <a href="#faq" class="block py-2 px-6 text-primary-darker hover:bg-primary-lighter">K.B.S.</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="container mx-auto px-6 py-16 md:py-24 flex flex-col md:flex-row items-center max-w-7xl">
+                <div class="md:w-1/2 text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+                        Ingliz tilini <span class="text-primary">individual</span> o'rganing!
+                    </h1>
+                    <p class="mt-4 text-lg text-primary-darker">
+                        Siz uchun maxsus tuzilgan individual dars rejasini olish uchun bepul konsultatsiyaga yoziling.
+                    </p>
+                    
+                    <!-- Ijtimoiy Isbot Bloki -->
+                    <div class="social-proof-grid mt-6">
+                        <div class="social-proof-item">🎓 <span>100+</span> Bitiruvchi</div>
+                        <div class="social-proof-item">⭐ <span>4.9/5</span> Reyting</div>
+                        <div class="social-proof-item">🎯 IELTS <span>8.5</span></div>
+                    </div>
+
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                        <button id="start-booking-btn-hero" class="cta-button btn-gradient font-bold py-4 px-10 rounded-xl text-xl w-full sm:w-auto">
+                            Bepul Konsultatsiya
+                        </button>
+                        <button id="start-diagnostic-test-btn" class="cta-button btn-secondary font-bold py-4 px-6 rounded-xl w-full sm:w-auto">
+                            Darajani Aniqlash
+                        </button>
+                    </div>
+                    
+                    <!-- Maqsadga Erishish Taymeri -->
+                    <div id="goal-timer" class="mt-6 p-3 bg-primary-lighter rounded-xl text-center">
+                        <p class="font-bold text-primary-darker">Keyingi IELTS imtihonigacha qoldi:</p>
+                        <span id="countdown" class="text-lg font-bold text-accent-pink"></span>
+                    </div>
+
+                </div>
+                <div class="md:w-1/2 mt-12 md:mt-0 flex justify-center">
+                    <!-- Birinchi Darsdan Fragment Videosi -->
+                    <div class="video-container">
+                         <video id="lesson-fragment-video" class="w-full max-w-md rounded-2xl shadow-lg" controls poster="https://placehold.co/1600x900/42A2FF/FFFFFF?text=Darsdan+Lavha">
+                            <!-- <source src="assets/videos/lesson_fragment.mp4" type="video/mp4"> -->
+                        </video>
+                        <p class="text-center text-sm mt-2 text-primary-darker">Real dars jarayonidan lavhani ko'ring!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- "Mening Metodikam" Slayderi -->
+            <div id="methodology-slider" class="container mx-auto max-w-4xl mt-12">
+                 <h3 class="text-2xl font-bold text-center mb-6">Mening Metodikam Qanday Ishlaydi?</h3>
+                 <div class="relative">
+                    <div class="method-steps-container">
+                        <div class="method-step">
+                            <div class="step-icon">1</div>
+                            <h4 class="step-title">Diagnostika</h4>
+                            <p class="step-description">Sizning darajangiz va maqsadlaringizni aniqlaymiz.</p>
+                        </div>
+                        <div class="method-step">
+                            <div class="step-icon">2</div>
+                            <h4 class="step-title">Shaxsiy Reja</h4>
+                            <p class="step-description">Faqat siz uchun mo'ljallangan o'quv xaritasi tuzamiz.</p>
+                        </div>
+                        <div class="method-step">
+                            <div class="step-icon">3</div>
+                            <h4 class="step-title">Amaliyot</h4>
+                            <p class="step-description">Darslarning 80%i jonli muloqotdan iborat bo'ladi.</p>
+                        </div>
+                         <div class="method-step">
+                            <div class="step-icon">4</div>
+                            <h4 class="step-title">Natija</h4>
+                            <p class="step-description">Maqsadingizga erishganingizni doimiy kuzatib boramiz.</p>
+                        </div>
+                    </div>
+                    <button id="prev-step" class="slider-btn left-0">‹</button>
+                    <button id="next-step" class="slider-btn right-0">›</button>
+                 </div>
+            </div>
+        </section>
+        
+        <!-- Features Section -->
+        <section id="features" class="py-20">
+             <div class="container mx-auto px-6 max-w-7xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold">Nima uchun individual darslar?</h2>
+                    <p class="text-primary-darker mt-2">Sizning maqsadingiz - bizning ustuvorligimiz.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="card fade-in-up">
+                        <div class="bg-primary-lightest inline-block p-4 rounded-full mb-4">
+                            <svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">100% Sizga E'tibor</h3>
+                        <p class="text-primary-darker">Guruhdagi boshqa o'quvchilarni kutishga hojat yo'q. Dars davomida butun e'tibor faqat sizning bilimingiz va talaffuzingizga qaratiladi.</p>
+                    </div>
+                    <div class="card fade-in-up delay-200">
+                        <div class="bg-primary-lightest inline-block p-4 rounded-full mb-4">
+                           <svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Shaxsiy Dastur</h3>
+                        <p class="text-primary-darker">Sizning maqsadingiz (IELTS, ish, sayohat) va bo'sh vaqtingizga qarab, faqat siz uchun ishlaydigan noyob o'quv dasturi tuziladi.</p>
+                    </div>
+                    <div class="card fade-in-up delay-400">
+                         <div class="bg-primary-lightest inline-block p-4 rounded-full mb-4">
+                            <svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">2x Tezroq Natija</h3>
+                        <p class="text-primary-darker">Individual yondashuv tufayli siz materialni tezroq o'zlashtirasiz va guruhli darslarga qaraganda 2 barobar tezroq natijaga erishasiz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Section (Restored) -->
+        <section id="packages" class="py-20">
+            <div class="container mx-auto px-6 max-w-7xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold">Siz uchun mos kurslar</h2>
+                    <p class="text-primary-darker mt-2">O'z maqsadingizga mos keladigan paketni tanlang.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 items-center">
+                    <div class="card text-center fade-in-up"><h3 class="text-2xl font-bold mb-2">Boshlang'ich</h3><p class="text-primary-darker mb-6">Endi boshlovchilar uchun</p><p class="text-5xl font-extrabold mb-6">400k<span class="text-lg font-normal text-primary-darker">/oy</span></p><ul class="text-left space-y-3 mb-8"><li>✅ Haftada 3 dars</li><li>✅ Asosiy grammatika</li><li>✅ So'zlashuv klubi</li></ul><button class="cta-button btn-secondary w-full font-bold py-3 px-6 rounded-xl">Tanlash</button></div>
+                    <div class="card text-center border-4 border-primary transform md:scale-110 fade-in-up"><p class="bg-primary text-white font-bold py-1 px-4 rounded-full inline-block mb-4 -mt-12">Eng Ommabop</p><h3 class="text-3xl font-extrabold mb-2">Professional</h3><p class="text-primary-darker mb-6">Jiddiy o'rganuvchilar uchun</p><p class="text-6xl font-extrabold mb-6">700k<span class="text-lg font-normal text-primary-darker">/oy</span></p><ul class="text-left space-y-3 mb-8"><li>✅ Haftada 5 dars</li><li>✅ Chuqurlashtirilgan grammatika</li><li>✅ Individual yordam</li><li>✅ IELTS'ga tayyorlov</li></ul><button class="cta-button btn-gradient w-full font-bold py-4 px-6 rounded-xl">Tanlash</button></div>
+                    <div class="card text-center fade-in-up"><h3 class="text-2xl font-bold mb-2">Intensiv</h3><p class="text-primary-darker mb-6">Tez natija uchun</p><p class="text-5xl font-extrabold mb-6">1M<span class="text-lg font-normal text-primary-darker">/oy</span></p><ul class="text-left space-y-3 mb-8"><li>✅ Cheksiz darslar</li><li>✅ Shaxsiy o'qituvchi</li><li>✅ Tezlashtirilgan dastur</li></ul><button class="cta-button btn-secondary w-full font-bold py-3 px-6 rounded-xl">Tanlash</button></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tutor Profile Section -->
+        <section id="tutor-profile" class="py-20">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold">O'qituvchi Bilan Tanishing</h2>
+                </div>
+                <div class="card flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/3 text-center">
+                        <img src="https://placehold.co/200x200/42A2FF/FFFFFF?text=Men" alt="O'qituvchi" class="w-48 h-48 rounded-full mx-auto mb-4 shadow-2xl">
+                        <h3 class="text-2xl font-bold">Nodirbek Alimov</h3>
+                        <p class="text-primary font-semibold">IELTS 8.5 | 5+ yillik tajriba</p>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h4 class="text-xl font-bold mb-2">Mening o'qitish falsafam:</h4>
+                        <p class="text-primary-darker mb-4">"Ingliz tilini o'rganish zerikarli bo'lishi shart emas. Men har bir darsni qiziqarli, interaktiv va eng muhimi, real hayotiy natijalarga yo'naltirilgan bo'lishini ta'minlayman. Mening maqsadim - sizni shunchaki gapirishga emas, balki ingliz tilida fikrlashga o'rgatish."</p>
+                        <h4 class="text-xl font-bold mb-2">O'quvchilarimning fikrlari:</h4>
+                        <div class="bg-primary-lightest p-4 rounded-xl">
+                            <p class="text-primary-darker italic">"Nodirbek bilan 6 oyda IELTS balimni 5.5 dan 7.5 ga ko'tardim. Ular shunchaki o'rgatmaydi, ruhlantiradi!"</p>
+                            <p class="font-bold text-right mt-2">- Aziza S.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="text-center mt-12">
+                    <button id="start-booking-btn-tutor" class="cta-button btn-gradient font-bold py-4 px-10 rounded-xl text-xl">
+                        Men bilan bepul konsultatsiya
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Case Studies Section -->
+        <section id="case-studies" class="py-20">
+            <div class="container mx-auto px-6 max-w-7xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold">Muvaffaqiyat Hikoyalari (Keyslar)</h2>
+                    <p class="text-primary-darker mt-2">Shunchaki so'zlar emas, real natijalar.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card fade-in-up">
+                        <div class="flex items-center mb-4">
+                            <img src="https://placehold.co/60x60/A6D3FF/0f172a?text=AS" alt="Aziza S." class="w-16 h-16 rounded-full mr-4">
+                            <div>
+                                <h3 class="text-xl font-bold">Noldan IELTS 7.0 gacha - 6 oyda</h3>
+                                <p class="text-sm text-primary-darker">Aziza S. - Talaba</p>
+                            </div>
+                        </div>
+                        <p class="text-primary-darker"><span class="font-bold">Muammo:</span> Aziza universitetga kirish uchun qisqa vaqt ichida yuqori IELTS bali olishi kerak edi, lekin darajasi "Beginner" edi.</p>
+                        <p class="text-primary-darker mt-2"><span class="font-bold">Yechim:</span> Biz intensiv, haftasiga 5 kunlik individual dastur tuzdik. Asosiy e'tibor "speaking" va "writing"dagi zaif nuqtalariga qaratildi.</p>
+                        <p class="text-primary font-bold mt-3">Natija: 6 oy o'tib Aziza imtihondan 7.0 ball oldi va o'zi xohlagan universitetga o'qishga kirdi.</p>
+                    </div>
+                    <div class="card fade-in-up">
+                        <div class="flex items-center mb-4">
+                            <img src="https://placehold.co/60x60/A6D3FF/0f172a?text=SH" alt="Sardor H." class="w-16 h-16 rounded-full mr-4">
+                            <div>
+                                <h3 class="text-xl font-bold">Xalqaro kompaniyaga ishga kirish</h3>
+                                <p class="text-sm text-primary-darker">Sardor H. - Dasturchi</p>
+                            </div>
+                        </div>
+                        <p class="text-primary-darker"><span class="font-bold">Muammo:</span> Sardorning texnik bilimlari kuchli edi, lekin intervyularda o'zini erkin tuta olmasdi va fikrini to'liq yetkaza olmasdi.</p>
+                        <p class="text-primary-darker mt-2"><span class="font-bold">Yechim:</span> Biz "Biznes Ingliz Tili" va "Intervyuga Tayyorgarlik" yo'nalishlariga urg'u berdik. Ko'plab "mock interview"lar (sinov intervyulari) o'tkazdik.</p>
+                        <p class="text-primary font-bold mt-3">Natija: 3 oylik darslardan so'ng Sardor o'ziga bo'lgan ishonchni tikladi va xalqaro IT kompaniyasiga muvaffaqiyatli ishga kirdi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Offers Section -->
+        <section id="special-offers" class="py-20">
+            <div class="container mx-auto px-6 max-w-7xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold">Maxsus Takliflar</h2>
+                    <p class="text-primary-darker mt-2">Muvaffaqiyatingizni bugundan boshlang!</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="card-offer fade-in-up">
+                        <h3 class="text-2xl font-bold mb-2">Do'stlar Chegirmasi</h3>
+                        <p class="text-primary-darker mb-4">Do'stingiz bilan birga yoziling va har biringiz oylik to'lov uchun 15% chegirmaga ega bo'ling!</p>
+                        <button class="cta-button btn-pink w-full font-bold py-3 px-6 rounded-xl">Foydalanish</button>
+                    </div>
+                    <div class="card-offer fade-in-up delay-200">
+                        <h3 class="text-2xl font-bold mb-2">Bonus Darslar</h3>
+                        <p class="text-primary-darker mb-4">Birinchi 10 ta dars uchun to'lovni oldindan amalga oshiring va +2 ta darsni mutlaqo bepul qo'lga kiriting!</p>
+                        <button class="cta-button btn-pink w-full font-bold py-3 px-6 rounded-xl">Foydalanish</button>
+                    </div>
+                    <div class="card-offer fade-in-up delay-400">
+                        <h3 class="text-2xl font-bold mb-2">Intensiv Tayyorgarlik</h3>
+                        <p class="text-primary-darker mb-4">3 oy ichida IELTS imtihoniga to'liq tayyorlanish uchun mo'ljallangan maxsus intensiv paketimiz mavjud.</p>
+                        <button class="cta-button btn-pink w-full font-bold py-3 px-6 rounded-xl">Batafsil</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-12"><h2 class="text-4xl font-extrabold">Ko'p Beriladigan Savollar</h2></div>
+                <div class="space-y-4">
+                    <div class="card"><button class="faq-question w-full flex justify-between items-center text-left p-6 font-bold text-lg"><span>Darslar qayerda o'tiladi?</span><span class="transform transition-transform duration-300">▼</span></button><div class="faq-answer px-6 pb-6 text-primary-darker"><p>Darslar Toshkent shahridagi shinam va qulay ofisimizda, yuzma-yuz formatda o'tiladi. Bepul konsultatsiyada manzil haqida to'liq ma'lumot beriladi.</p></div></div>
+                    <div class="card"><button class="faq-question w-full flex justify-between items-center text-left p-6 font-bold text-lg"><span>Birinchi dars bepulmi?</span><span class="transform transition-transform duration-300">▼</span></button><div class="faq-answer px-6 pb-6 text-primary-darker"><p>Bizda birinchi dars o'rniga bepul konsultatsiya mavjud. Bu 20 daqiqalik uchrashuvda biz sizning darajangiz, maqsadlaringizni aniqlab, shaxsiy o'quv rejangizni tuzib beramiz va metodikamiz bilan tanishtiramiz.</p></div></div>
+                    <div class="card"><button class="faq-question w-full flex justify-between items-center text-left p-6 font-bold text-lg"><span>Dars jadvali qanday?</span><span class="transform transition-transform duration-300">▼</span></button><div class="faq-answer px-6 pb-6 text-primary-darker"><p>Dars jadvallari to'liq moslashuvchan. Siz o'zingizga qulay kun va vaqtni tanlaysiz. Biz sizning bo'sh vaqtingizga qarab jadval tuzamiz.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section id="contact" class="py-20">
+            <div class="container mx-auto px-6 max-w-2xl text-center">
+                <div id="contact-form-wrapper" class="card">
+                    <h2 class="text-3xl font-extrabold text-center">Savollaringiz bormi yoki boshlashga tayyormisiz?</h2>
+                    <p class="text-primary-darker mt-2 mb-8 text-center">Ma'lumotlaringizni qoldiring, men siz bilan bog'lanaman!</p>
+                    <form id="main-contact-form" class="space-y-4">
+                        <div>
+                            <label for="contact-name" class="font-semibold">Ismingiz</label>
+                            <input type="text" id="contact-name" placeholder="Ismingizni kiriting" class="form-input" required>
+                        </div>
+                        <div>
+                            <label for="contact-phone" class="font-semibold">Telefon raqamingiz</label>
+                            <input type="tel" id="contact-phone" value="+998 " class="form-input" required>
+                        </div>
+                        <button type="submit" class="cta-button btn-gradient w-full font-bold py-4 rounded-xl text-lg">So'rov Yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-white mt-20">
+        <div class="container mx-auto px-6 py-8 max-w-7xl text-center">
+            <p class="font-bold mb-4">Ranglar Palitrasi</p>
+            <div class="flex justify-center items-center gap-2 flex-wrap">
+                <div class="color-chip" style="--color: #42A2FF">#42A2FF</div>
+                <div class="color-chip" style="--color: #7BBEFF">#7BBEFF</div>
+                <div class="color-chip" style="--color: #A6D3FF">#A6D3FF</div>
+                <div class="color-chip" style="--color: #D0E8FF">#D0E8FF</div>
+                <div class="color-chip" style="--color: #EEF6FF">#EEF6FF</div>
+                <div class="color-chip" style="--color: #E3447C">#E3447C</div>
+            </div>
+            <p class="text-sm text-primary-darker mt-6">&copy; 2024 Sandbox_LC. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="diagnostic-test-modal" class="fixed inset-0 bg-primary-darkest/50 backdrop-blur-sm flex items-center justify-center z-50 hidden opacity-0"><div class="card w-full max-w-2xl mx-4 p-4 md:p-8"><div class="w-full bg-primary-lighter rounded-full h-4 mb-4"><div id="diagnostic-test-progress-bar" class="bg-primary h-4 rounded-full progress-bar-inner" style="width: 0%;"></div></div><div id="diagnostic-test-steps" class="relative"></div></div></div>
+    <div id="booking-modal" class="fixed inset-0 bg-primary-darkest/50 backdrop-blur-sm flex items-center justify-center z-50 hidden opacity-0"><div id="booking-modal-content" class="card w-full max-w-md mx-4 p-8"></div></div>
+    
+    <!-- Mascot Guide -->
+    <div id="mascot-guide" class="fixed bottom-5 right-5 z-40 flex flex-col items-end space-y-2">
+        <div id="mascot-speech-bubble" class="speech-bubble relative bg-white p-4 rounded-xl shadow-lg w-64">
+            <p id="mascot-text" class="text-sm text-primary-darkest"></p>
+        </div>
+        <video id="mascot-video" class="w-24 h-auto cursor-pointer" autoplay loop muted playsinline>
+            <source src="assets/videos/mascot.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="js/main.js"></script>
+
+</body>
+</html>
